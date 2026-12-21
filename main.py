@@ -1,4 +1,4 @@
-
+from collections import defaultdict
 from operator import itemgetter
 
 
@@ -60,64 +60,51 @@ groups_departments = [
 ]
 
 
+def find_groups_starting_with_a(groups, departments):
+    """В1. Вернуть группы на кириллическую «А» и их основные кафедры."""
+    department_names = {department.id: department.name for department in departments}
+    return [
+        (group.name, department_names[group.department_id])
+        for group in groups
+        if group.name.startswith('А') and group.department_id in department_names
+    ]
+
+
+def minimum_students_by_department(groups, departments):
+    """В2. Вернуть минимальный размер группы по непустым кафедрам."""
+    counts_by_department = defaultdict(list)
+    for group in groups:
+        counts_by_department[group.department_id].append(group.students_count)
+
+    minima = [
+        (department.name, min(counts_by_department[department.id]))
+        for department in departments
+        if department.id in counts_by_department
+    ]
+    return sorted(minima, key=itemgetter(1))
+
+
+def list_group_departments(groups, departments, links):
+    """В3. Вернуть связи групп с кафедрами по названию группы."""
+    group_names = {group.id: group.name for group in groups}
+    department_names = {department.id: department.name for department in departments}
+    pairs = [
+        (group_names[link.group_id], department_names[link.department_id])
+        for link in links
+        if link.group_id in group_names and link.department_id in department_names
+    ]
+    return sorted(pairs, key=itemgetter(0))
+
+
 def main():
-    # Связь один ко многим
-    one_to_many = [
-        (g.name, g.students_count, d.name)
-        for g in groups
-        for d in departments
-        if g.department_id == d.id
-    ]
-
-    # Связь многие ко многим
-    many_to_many = [
-        (g.name, d.name)
-        for gd in groups_departments
-        for g in groups
-        for d in departments
-        if gd.group_id == g.id and gd.department_id == d.id
-    ]
-
-    # Задание В1
-    # Группы, название которых начинается на А
     print('Задание В1')
+    print(find_groups_starting_with_a(groups, departments))
 
-    result1 = [
-        (name, dep)
-        for name, count, dep in one_to_many
-        if name.startswith('А')
-    ]
-
-    print(result1)
-
-    # Задание В2
-    # Минимальное количество студентов на каждой кафедре
     print('\nЗадание В2')
+    print(minimum_students_by_department(groups, departments))
 
-    result2 = []
-
-    for d in departments:
-        counts = [
-            count
-            for name, count, dep in one_to_many
-            if dep == d.name
-        ]
-
-        if counts:
-            result2.append((d.name, min(counts)))
-
-    result2 = sorted(result2, key=itemgetter(1))
-
-    print(result2)
-
-    # Задание В3
-    # Все связанные группы и кафедры
-    # Сортировка по названию группы
     print('\nЗадание В3')
-
-    result3 = sorted(many_to_many, key=itemgetter(0))
-
-    print(result3)
+    print(list_group_departments(groups, departments, groups_departments))
 
 
 if __name__ == '__main__':
