@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><title>ПиКЯП · Лабораторная работа №5</title>
+<style>
+@page {size:A4; margin:21mm 21mm 20mm 25mm}
+body {font:13pt/1.42 "Times New Roman",serif;color:#111}
+h1 {font-size:21pt;line-height:1.32} h2 {font-size:17pt}
+.cover {height:247mm;position:relative;text-align:center}
+.cover-title {margin-top:57mm}
+.student {margin-top:39mm;margin-left:88mm;text-align:left}
+.city {position:absolute;bottom:2mm;width:100%}
+.page {break-before:page}
+pre {font:8.6pt/1.35 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+img {width:100%;height:auto;max-height:160mm;object-fit:contain}
+a {color:inherit}
+figcaption {font-size:11pt;text-align:center}
+figure {margin:0}
+</style>
+<section class="cover">
+<div>Московский государственный технический университет<br>имени Н. Э. Баумана</div>
+<p>Кафедра ИУ5</p>
+<div class="cover-title">
+<h1>Лабораторная работа № 5</h1>
+<p>по дисциплине «Парадигмы и конструкции языков программирования»</p>
+<p>Telegram-бот «Fixed Gear»</p></div>
+<p class="student">Выполнил: Жакыпбаев Асан<br>Группа: ИУ5-34Б</p>
+<p class="city">Москва, 2026</p>
+</section>
+<section class="page">
+<h2>Задание</h2><p>Разработать Telegram-бота на Python, который отвечает пользователю по нажатию кнопок.</p>
+<h2>Что делает бот</h2><p>Бот помогает составить список деталей для велосипеда с фиксированной передачей. После команды <code>/start</code> он выводит три кнопки:</p>
+<ol><li><b>Чек-лист.</b> Перечисляет, что нужно купить для сборки.</li>
+<li><b>Совместимость.</b> Подсказывает, какие размеры и стандарты сверить.</li>
+<li><b>Передача.</b> Показывает пример 46/17 ≈ 2,71 оборота колеса за один оборот педалей.</li></ol>
+<p>В цикле бот получает сообщения через <code>getUpdates</code>. Ветка <code>if</code> выбирает ответ по тексту кнопки. Затем бот отправляет ответ и клавиатуру через <code>sendMessage</code>. Здесь нет цепочки вопросов, базы данных и сохранения этапов диалога.</p>
+<h2>Источники</h2>
+<ul><li><a href="https://github.com/ugapanyuk/BKIT_2021/wiki/lab_bot1">Условие лабораторной работы</a></li>
+<li><a href="https://www.sheldonbrown.com/fixed-conversion.html">Sheldon Brown, Fixed Gear Conversions</a></li>
+<li><a href="https://velosolo.co.uk/faq.html">VeloSolo, FAQ</a></li></ul>
+</section>
+<section class="page"><h2>Исходный код bot.py</h2><p>Строки 1–43</p><pre>01  &quot;&quot;&quot;Учебный Telegram-бот: три подсказки для сборки фикса.&quot;&quot;&quot;
+02  import json
+03  import os
+04  import sys
+05  import time
+06  from urllib.error import URLError
+07  from urllib.request import Request, urlopen
+08  
+09  MENU = [[&quot;Чек-лист&quot;, &quot;Совместимость&quot;, &quot;Передача&quot;]]
+10  
+11  
+12  def answer(text):
+13      if text.split(maxsplit=1)[:1] == [&quot;/start&quot;]:
+14          return &quot;Привет! Я подскажу, с чего начать сборку фикса. Выбери кнопку.&quot;
+15      if text == &quot;Чек-лист&quot;:
+16          return (&quot;1. Подбери раму и вилку по размеру.\n&quot;
+17                  &quot;2. Подбери колёса, фикс-втулку, заднюю звезду и локринг.\n&quot;
+18                  &quot;3. Подбери каретку, шатуны, переднюю звезду и цепь.\n&quot;
+19                  &quot;4. Добавь руль, педали и два исправных тормоза для улицы.&quot;)
+20      if text == &quot;Совместимость&quot;:
+21          return (&quot;Сверь ширину между задними дропаутами рамы и установочную ширину втулки. &quot;
+22                  &quot;Например, 120 мм и 130 мм не совпадают. &quot;
+23                  &quot;Ещё проверь линию цепи, ширину цепи и стандарт локринга.&quot;)
+24      if text == &quot;Передача&quot;:
+25          front, rear = 46, 17
+26          return (f&quot;{front}/{rear} = {front / rear:.2f} оборота колеса за один оборот педалей. &quot;
+27                  &quot;С большей задней звездой стартовать легче, но педали на той же скорости крутятся быстрее.&quot;)
+28      return &quot;Выбери один из трёх вариантов на клавиатуре.&quot;
+29  
+30  
+31  def telegram(token, method, data):
+32      request = Request(
+33          f&quot;https://api.telegram.org/bot{token}/{method}&quot;,
+34          data=json.dumps(data, ensure_ascii=False).encode(&quot;utf-8&quot;),
+35          headers={&quot;Content-Type&quot;: &quot;application/json&quot;},
+36      )
+37      with urlopen(request, timeout=35) as response:
+38          result = json.load(response)
+39      if not result[&quot;ok&quot;]:
+40          raise RuntimeError(&quot;Telegram API вернул ошибку.&quot;)
+41      return result[&quot;result&quot;]
+42  
+43  </pre></section>
+<section class="page"><h2>Исходный код bot.py</h2><p>Строки 44–77</p><pre>44  def poll(token, offset):
+45      updates = telegram(token, &quot;getUpdates&quot;, {&quot;offset&quot;: offset, &quot;timeout&quot;: 25})
+46      for update in updates:
+47          message = update.get(&quot;message&quot;, {})
+48          text = message.get(&quot;text&quot;)
+49          if isinstance(text, str):
+50              telegram(token, &quot;sendMessage&quot;, {
+51                  &quot;chat_id&quot;: message[&quot;chat&quot;][&quot;id&quot;],
+52                  &quot;text&quot;: answer(text.strip()),
+53                  &quot;reply_markup&quot;: {&quot;keyboard&quot;: MENU, &quot;resize_keyboard&quot;: True},
+54              })
+55          offset = update[&quot;update_id&quot;] + 1
+56      return offset
+57  
+58  
+59  def main():
+60      if &quot;--demo&quot; in sys.argv:
+61          for text in [&quot;/start&quot;] + MENU[0]:
+62              print(f&quot;&gt;&gt;&gt; {text}\n{answer(text)}\n&quot;)
+63          return
+64      token = os.environ.get(&quot;BOT_TOKEN&quot;)
+65      if not token:
+66          sys.exit(&quot;Задай BOT_TOKEN или запусти python bot.py --demo.&quot;)
+67      offset = 0
+68      while True:
+69          try:
+70              offset = poll(token, offset)
+71          except (URLError, TimeoutError, RuntimeError):
+72              print(&quot;Нет ответа от Telegram API, повтор через 3 секунды.&quot;, file=sys.stderr)
+73              time.sleep(3)
+74  
+75  
+76  if __name__ == &quot;__main__&quot;:
+77      main()</pre></section>
+<section class="page">
+<h2>Проверка работы</h2>
+<p>Команда <code>python bot.py --demo</code> выводит ответы на команду <code>/start</code> и все три кнопки без подключения к Telegram.</p>
+<figure><img src="demo_screen.png" alt="Реальный вывод локальной команды python bot.py --demo"><figcaption>Рисунок 1. Фактический вывод деморежима, оформленный как изображение. Это не скриншот Telegram.</figcaption></figure>
+<p>Четыре автоматических теста прошли: проверены ответы, деморежим, запуск без токена и данные запросов с подменой Telegram API. Новая версия в реальном Telegram не запускалась.</p>
+</section>
+</html>

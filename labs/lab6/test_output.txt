@@ -1,0 +1,12 @@
+test_build (test_bot.FixedGearTest.test_build) ... ok
+test_calculations (test_bot.FixedGearTest.test_calculations) ... ok
+test_demo_entrypoint (test_bot.FixedGearTest.test_demo_entrypoint) ... ok
+test_failed_delivery_does_not_change_state (test_bot.FixedGearTest.test_failed_delivery_does_not_change_state) ... ok
+test_ignores_nontext_and_groups (test_bot.FixedGearTest.test_ignores_nontext_and_groups) ... ok
+test_isolation_and_reset (test_bot.FixedGearTest.test_isolation_and_reset) ... ok
+test_telegram_transport_json (test_bot.FixedGearTest.test_telegram_transport_json) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.006s
+
+OK
