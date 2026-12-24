@@ -31,6 +31,6 @@ python bot.py
 | [demo_output.txt](demo_output.txt) · [test_output.txt](test_output.txt) | Сохранённые выводы демонстрации и тестов соответственно. |
 | [make_report.py](make_report.py) | Запускает демо и тесты, оформляет вывод в PNG и собирает HTML-исходник отчёта. Для генерации нужны Pillow и шрифт Consolas из Windows. |
 | [demo_screen.png](demo_screen.png) | Иллюстрация консольного деморежима для отчёта. |
-| [report.html](report.html) | Редактируемый HTML-исходник отчёта, использует соседний PNG. |
-| [Lab5_Fixed_Gear_Zhakypbaev.pdf](Lab5_Fixed_Gear_Zhakypbaev.pdf) | Печатная версия отчёта. |
+| [report.html](report.html) | Исходник первоначального HTML-отчёта, использует соседний PNG; актуальная версия ниже в DOCX и PDF. |
+| [Отчёт DOCX](Lab5_Fixed_Gear_Zhakypbaev.docx) · [PDF](Lab5_Fixed_Gear_Zhakypbaev.pdf) | Актуальные редактируемый и печатный отчёты с титульным листом кафедры. |
 | [README.md](README.md) | Команды, устройство и описание файлов. |
