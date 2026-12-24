@@ -1,0 +1,14 @@
+test_no_requests (test_demo.AsyncTest.test_no_requests) ... ok
+test_order_and_repeat (test_demo.AsyncTest.test_order_and_repeat) ... ok
+test_requests (test_demo.AsyncTest.test_requests) ... ok
+test_unknown (test_demo.AsyncTest.test_unknown) ... ok
+test_empty (test_demo.ProcessTest.test_empty) ... ok
+test_invalid (test_demo.ProcessTest.test_invalid) ... ok
+test_large (test_demo.ProcessTest.test_large) ... ok
+test_more_blocks_than_numbers (test_demo.ProcessTest.test_more_blocks_than_numbers) ... ok
+test_uneven (test_demo.ProcessTest.test_uneven) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.782s
+
+OK

@@ -1,0 +1,41 @@
+test_object_oriented_01 (test_lab1.Lab1.test_object_oriented_01) ... ok
+test_object_oriented_02 (test_lab1.Lab1.test_object_oriented_02) ... ok
+test_object_oriented_03 (test_lab1.Lab1.test_object_oriented_03) ... ok
+test_object_oriented_04 (test_lab1.Lab1.test_object_oriented_04) ... ok
+test_object_oriented_05 (test_lab1.Lab1.test_object_oriented_05) ... ok
+test_object_oriented_06 (test_lab1.Lab1.test_object_oriented_06) ... ok
+test_object_oriented_07 (test_lab1.Lab1.test_object_oriented_07) ... ok
+test_object_oriented_08 (test_lab1.Lab1.test_object_oriented_08) ... ok
+test_object_oriented_09 (test_lab1.Lab1.test_object_oriented_09) ... ok
+test_object_oriented_10 (test_lab1.Lab1.test_object_oriented_10) ... ok
+test_object_oriented_11 (test_lab1.Lab1.test_object_oriented_11) ... ok
+test_object_oriented_12 (test_lab1.Lab1.test_object_oriented_12) ... ok
+test_pattern_01 (test_lab1.Lab1.test_pattern_01) ... ok
+test_pattern_02 (test_lab1.Lab1.test_pattern_02) ... ok
+test_pattern_03 (test_lab1.Lab1.test_pattern_03) ... ok
+test_pattern_04 (test_lab1.Lab1.test_pattern_04) ... ok
+test_pattern_05 (test_lab1.Lab1.test_pattern_05) ... ok
+test_pattern_06 (test_lab1.Lab1.test_pattern_06) ... ok
+test_pattern_07 (test_lab1.Lab1.test_pattern_07) ... ok
+test_pattern_08 (test_lab1.Lab1.test_pattern_08) ... ok
+test_pattern_09 (test_lab1.Lab1.test_pattern_09) ... ok
+test_pattern_10 (test_lab1.Lab1.test_pattern_10) ... ok
+test_pattern_11 (test_lab1.Lab1.test_pattern_11) ... ok
+test_pattern_12 (test_lab1.Lab1.test_pattern_12) ... ok
+test_procedural_01 (test_lab1.Lab1.test_procedural_01) ... ok
+test_procedural_02 (test_lab1.Lab1.test_procedural_02) ... ok
+test_procedural_03 (test_lab1.Lab1.test_procedural_03) ... ok
+test_procedural_04 (test_lab1.Lab1.test_procedural_04) ... ok
+test_procedural_05 (test_lab1.Lab1.test_procedural_05) ... ok
+test_procedural_06 (test_lab1.Lab1.test_procedural_06) ... ok
+test_procedural_07 (test_lab1.Lab1.test_procedural_07) ... ok
+test_procedural_08 (test_lab1.Lab1.test_procedural_08) ... ok
+test_procedural_09 (test_lab1.Lab1.test_procedural_09) ... ok
+test_procedural_10 (test_lab1.Lab1.test_procedural_10) ... ok
+test_procedural_11 (test_lab1.Lab1.test_procedural_11) ... ok
+test_procedural_12 (test_lab1.Lab1.test_procedural_12) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 1.502s
+
+OK

@@ -1,0 +1,7 @@
+$ python procedural.py 1 -5 4
+D = 9
+Корни: -2, -1, 1, 2
+
+$ python object_oriented.py 1 2 1
+D = 0
+Действительных корней нет.
